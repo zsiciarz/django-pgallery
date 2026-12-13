@@ -5,6 +5,9 @@ Changelog
 0.13.0 (unreleased)
 ===================
 
+* Drop support for Python 3.10 and Django < 5.2
+* Add support for Django 6.0 and 6.1, Python 3.14 and 3.15
+  (Python 3.15 with Django 6.1 only)
 * **Backwards incompatible:** ``Photo.exif`` is now a ``JSONField`` (jsonb)
   instead of an ``HStoreField``. Migration ``0006`` converts existing data.
   Code that relies on hstore-specific lookups (``exif__keys``,
