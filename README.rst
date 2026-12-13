@@ -43,7 +43,7 @@ Features
 ========
 
  * image tagging with array data type
- * storing EXIF data in HStore fields
+ * storing EXIF data in JSONB fields
 
 Resources
 ---------
