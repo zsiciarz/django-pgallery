@@ -153,7 +153,7 @@ wheels = [
 
 [[package]]
 name = "django-pgallery"
-version = "0.12"
+version = "0.13"
 source = { editable = "." }
 dependencies = [
     { name = "django" },

@@ -2,8 +2,8 @@
 Changelog
 =========
 
-0.13.0 (unreleased)
-===================
+0.13.0
+======
 
 * Drop support for Python 3.10 and Django < 5.2
 * Add support for Django 6.0 and 6.1, Python 3.14 and 3.15
@@ -18,6 +18,8 @@ Changelog
   Reversing it does not restore custom indexes.
 * The ``hstore`` extension is still required to run migrations from scratch,
   since ``0001_initial`` creates an hstore column.
+* Include the license text and SPDX license metadata in the package
+* Fix ``pgallery.__version__``, which always reported ``0.0.0`` since 0.12
 
 0.12.0
 ======
