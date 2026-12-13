@@ -19,6 +19,7 @@ Changelog
 * The ``hstore`` extension is still required to run migrations from scratch,
   since ``0001_initial`` creates an hstore column.
 * Include the license text and SPDX license metadata in the package
+* Fix ``pgallery.__version__``, which always reported ``0.0.0`` since 0.12
 
 0.12.0
 ======
