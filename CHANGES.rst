@@ -2,6 +2,20 @@
 Changelog
 =========
 
+0.13.0 (unreleased)
+===================
+
+* **Backwards incompatible:** ``Photo.exif`` is now a ``JSONField`` (jsonb)
+  instead of an ``HStoreField``. Migration ``0006`` converts existing data.
+  Code that relies on hstore-specific lookups (``exif__keys``,
+  ``exif__values``) or on hstore operators in raw SQL needs updating.
+* The migration drops all existing indexes on ``pgallery_photo.exif``,
+  including hand-made ones (a GiST index on hstore would otherwise make the
+  type change fail), and adds a GIN index that serves EXIF lookups.
+  Reversing it does not restore custom indexes.
+* The ``hstore`` extension is still required to run migrations from scratch,
+  since ``0001_initial`` creates an hstore column.
+
 0.12.0
 ======
 

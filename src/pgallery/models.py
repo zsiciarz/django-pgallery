@@ -1,5 +1,6 @@
 from django.conf import settings
-from django.contrib.postgres.fields import ArrayField, HStoreField
+from django.contrib.postgres.fields import ArrayField
+from django.contrib.postgres.indexes import GinIndex
 from django.db import connection, models
 from django.db.models.query import QuerySet
 from django.urls import reverse
@@ -99,13 +100,14 @@ class Photo(TimeStampedModel):
     title = models.CharField(_("title"), max_length=255)
     image = models.ImageField(_("image"), upload_to="photos/%Y/%m/%d")
     tags = ArrayField(models.CharField(max_length=64), blank=True, default=list)
-    exif = HStoreField(editable=False, default=dict, db_index=True)
+    exif = models.JSONField(editable=False, default=dict)
 
     objects = PhotoManager()
 
     class Meta:
         verbose_name_plural = _("Photos")
         ordering = ["created"]
+        indexes = [GinIndex(fields=["exif"], name="pgallery_photo_exif_gin")]
 
     def __str__(self):
         """
